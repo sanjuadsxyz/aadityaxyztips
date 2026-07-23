@@ -1,193 +1,126 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>RAHUL TOSS FIXER</title>
-
-<!-- META PIXEL -->
-<script>
-!function(f,b,e,v,n,t,s){
-if(f.fbq)return;n=f.fbq=function(){
-n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;
-n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)
-}(window, document,'script','https://connect.facebook.net/en_US/fbevents.js');
-
-fbq('init', '1265282839024084');
-fbq('track', 'PageView');
-fbq('track', 'ViewContent');
-</script>
-
-<script src="https://cdn.tailwindcss.com"></script>
-
-<style>
-body{
-margin:0;
-font-family:sans-serif;
-background:linear-gradient(to bottom,#020617,#0f172a);
-color:white;
-}
-
-/* FULL SCREEN */
-.main{
-height:100vh;
-display:flex;
-flex-direction:column;
-justify-content:space-between;
-padding:20px;
-}
-
-/* TITLE */
-.title{
-font-size:28px;
-font-weight:900;
-color:#facc15;
-text-align:center;
-}
-
-/* CARD */
-.card{
-background:#111827;
-padding:20px;
-border-radius:16px;
-text-align:center;
-margin-top:15px;
-box-shadow:0 10px 25px rgba(0,0,0,0.5);
-}
-
-/* BUTTON */
-.btn{
-display:block;
-width:100%;
-padding:16px;
-border-radius:12px;
-font-weight:bold;
-text-align:center;
-margin-top:15px;
-transition:0.2s;
-}
-
-.btn1{ background:#22c55e; }
-.btn2{ background:#2563eb; }
-
-.btn:hover{
-transform:scale(1.05);
-}
-
-/* BADGE */
-.badge{
-background:#ef4444;
-padding:5px 10px;
-border-radius:20px;
-font-size:12px;
-display:inline-block;
-margin-top:8px;
-}
-
-/* DISCLAIMER */
-.disclaimer{
-font-size:11px;
-color:#9ca3af;
-text-align:center;
-margin-top:15px;
-line-height:1.4;
-}
-</style>
-
+    <!-- Meta Pixel Code -->
+    <script>
+        ! function(f, b, e, v, n, t, s) {
+            if (f.fbq) return;
+            n = f.fbq = function() {
+                n.callMethod ?
+                    n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+            };
+            if (!f._fbq) f._fbq = n;
+            n.push = n;
+            n.loaded = !0;
+            n.version = '2.0';
+            n.queue = [];
+            t = b.createElement(e);
+            t.async = !0;
+            t.src = v;
+            s = b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t, s)
+        }(window, document, 'script',
+            'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', '1016742371142450');
+        fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1016742371142450&ev=PageView&noscript=1"
+/></noscript>
+    <!-- End Meta Pixel Code -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AADITYA TIPS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes btnAnimation {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        .tetegrambtn {
+            background-size: 300% 300%;
+            animation: btnAnimation 2s ease infinite;
+            transition: transform 0.3s ease;
+        }
+        .hurry {
+            animation: hurry 1s linear infinite forwards;
+        }
+        @keyframes hurry {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        .tetegrambtn:hover {
+            transform: scale(1.2);
+        }
+        /* Background overlay for better text visibility */
+        .overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.65); /* Dark overlay to make text readable */
+        }
+    </style>
 </head>
-
-<body>
-
-<div class="main">
-
-<!-- TOP -->
-<div>
-<h1 class="title">RAHUL TOSS FIXER</h1>
-
-<div class="text-center mt-2">
-<span class="badge">🔥 LIMITED ACCESS</span>
-</div>
-
-<div class="text-center mt-3 text-lg">
-⏳ Join Fast: <span id="countdown" class="text-yellow-300 font-bold">30</span>s
-</div>
-
-<div class="card">
-<p class="text-lg font-semibold">📢 Daily Toss Updates</p>
-<p class="text-sm mt-2">High Accuracy • Instant Access 👇</p>
-</div>
-</div>
-
-<!-- BUTTONS -->
-<div>
-
-<a href="https://t.me/+BZMHSu-IhjFlZjll" id="btn1">
-<div class="btn btn1">JOIN NOW 🚀</div>
-</a>
-
-<a href="https://t.me/+BZMHSu-IhjFlZjll" id="btn2">
-<div class="btn btn2">GET ACCESS ⚡</div>
-</a>
-
-<p class="disclaimer">
-⚠️ This page is for informational purposes only.  
-We do not guarantee any results, profits, or accuracy.  
-Users should act at their own discretion.  
-This page follows advertising guidelines and avoids misleading claims.
-</p>
-
-</div>
-
-</div>
-
-<script>
-
-let timeLeft = 30;
-let leadTracked = false;
-
-const countdown = document.getElementById("countdown");
-
-const timer = setInterval(() => {
-timeLeft--;
-countdown.innerText = timeLeft;
-
-if(timeLeft === 5 && !leadTracked){
-   fbq('track', 'Lead', {
-     content_name: 'Telegram Join',
-     value: 1,
-     currency: 'INR'
-   });
-   leadTracked = true;
-}
-
-if(timeLeft < 0){
-clearInterval(timer);
-window.location.href = "https://t.me/+BZMHSu-IhjFlZjll";
-}
-},1000);
-
-/* TRACKING */
-function trackLead(){
-if(!leadTracked){
-fbq('track', 'Lead', {
-  content_name: 'Telegram Join',
-  value: 1,
-  currency: 'INR'
-});
-leadTracked = true;
-}
-}
-
-document.getElementById("btn1").onclick = trackLead;
-document.getElementById("btn2").onclick = trackLead;
-
-</script>
-
+<body class="bg-gray-900 font-sans antialiased">
+    <!-- Hero Section with new full-page background -->
+    <div class="relative h-screen flex items-center justify-center bg-cover bg-center bg-fixed" 
+         style="background-image: url('https://github.com/sanjuadsxyz/aadityaxyztips/blob/main/adityimg.jpg?raw=true');">
+        <div class="overlay"></div>
+        <div class="relative text-center text-white max-w-2xl px-6 z-10">
+            <h1 class="neon-text">
+                Aaditya Tips <span class="dubai-glow">(2017)</span>
+            </h1>
+            <style>
+                .neon-text {
+                    color: #fff200;
+                    font-weight: bold;
+                    font-size: 2rem;
+                    text-align: center;
+                    margin-top: 20px;
+                    text-shadow: none;
+                    animation: none;
+                }
+                .dubai-glow {
+                    color: #ffb300;
+                    text-shadow: none;
+                    animation: none;
+                }
+            </style>
+            <!-- Profile Image (same as background for consistency) -->
+            <img src="https://github.com/sanjuadsxyz/aadityaxyztips/blob/main/adityimg.jpg?raw=true" alt="Aaditya Tips Profile" class="mx-auto w-24 h-24 rounded-full mt-3 border-4 border-blue-800 shadow-lg object-cover">
+            <div class="grid place-items-center">
+                <p class="flex place-items-center gap-2 text-xl "><strong class="text-white hurry" style="text-shadow: 1px 0px rgb(10, 122, 83);">Join Now</strong> <strong id="countdown" class="text-3xl text-yellow-400 "></strong> <strong class="text-white" style="text-shadow: 1px 0px rgb(10, 122, 83);">Seconds Left</strong></p>
+            </div>
+            <div class="my-4"><span class="text-4xl text-red-600 font-bold" style="text-shadow: 1px 1px white;">Top </span> <span class="bg-gray-600 px-4 py-2 rounded">Accuracy </span> </div>
+            <div class="mt-2 space-y-2">
+                <div class=" ">
+                    <p class="text-sm font-semibold">Join Karo Enjoy Daily Cricket Prediction👇 </p>
+                </div>
+                <div class="my-10 w-full grid place-items-center">
+                    <a href="https://t.me/+ZM7u4uggKIliNTZl">
+                        <button
+                            class="tetegrambtn px-2 py-4 rounded-lg text-sm flex gap-2 place-items-center font-bold text-white shadow-md hover:scale-105 border-b-4 border-red-500 " style="background-color: rgb(4, 251, 255);">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="blue" class="bi bi-telegram" viewBox="0 0 16 16">
+                                <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M8.287 5.906q-1.168.486-4.666 2.01-.567.225-.595.442c-.03.243.275.339.69.47l.175.055c.408.133.958.288 1.243.294q.39.01.868-.32 3.269-2.206 3.374-2.23c.05-.012.12-.026.166.016s.042.12.037.141c-.03.129-1.227 1.241-1.846 1.817-.193.18-.33.307-.358.336a8 8 0 0 1-.188.186c-.38.366-.664.64.015 1.088.327.216.589.393.85.571.284.194.568.387.936.629q.14.092.27.187c.331.236.63.448.997.414.214-.02.435-.22.547-.82.265-1.417.786-4.486.906-5.751a1.4 1.4 0 0 0-.013-.315.34.34 0 0 0-.114-.217.53.53 0 0 0-.31-.093c-.3.005-.763.166-2.984 1.09"/>
+                            </svg> 
+                            <strong class="uppercase text-red-600" style="text-shadow: 1px 1px white;" > JOIN AADITYA TIPS TELEGRAM CHANNEL </strong>
+                        </button>
+                    </a>
+                </div>
+                <p class="text-sm uppercase font-semibold uppercase ">💸AADITYA TIPS <br> cricket tipping KI duniya kA KING 👑</p>
+            </div>
+        </div>
+    </div>
+    <script>
+        let timeLeft = 30; // Countdown start value
+        const countdownElement = document.getElementById('countdown');
+        const countdownTimer = setInterval(() => {
+            countdownElement.textContent = timeLeft; // Update the display
+            timeLeft -= 1;
+            if (timeLeft < 0) {
+                timeLeft = 30;
+            }
+        }, 1000); // Update every 1 second
+    </script>
 </body>
 </html>
